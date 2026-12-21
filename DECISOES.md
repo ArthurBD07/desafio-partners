@@ -353,3 +353,35 @@ Reatribuição de jornalista fica fora desta versão. Também permanecem fora no
 **Preparação operacional quando a etapa 2 for autorizada:** conferir acesso ao projeto Supabase, variáveis de ambiente e usuários necessários. Esses acessos ainda não foram verificados e serão solicitados apenas quando necessários. Não são decisões de produto pendentes.
 
 **Situação:** planejamento da etapa 1 consolidado para revisão final. Nenhum código, SQL executável ou funcionalidade implementados nesta consolidação; nenhum commit realizado. A etapa 2 não foi iniciada.
+
+## 21/12/2026 — Implementação autônoma autorizada: etapas 2 a 5
+
+Arthur autorizou temporariamente continuar sem aguardar “feito”, criar a branch `feat/implementacao-secom`, fazer commits por bloco e enviar essa branch ao origin, sem merge, force push ou deploy. Essa autorização não inclui funcionalidades opcionais ou preenchimento com IA. O enunciado original permanece preservado.
+
+### Decisões técnicas da implementação
+
+- **SQL em cinco arquivos:** 001 estrutura/RLS/prazos, 002 operações, 003 secretarias/calendário, 004 vínculo opcional dos perfis demo e 005 seed opcional. São transacionais, não removem dados e não tentam sobrescrever um esquema existente. Primeiro uso em projeto novo ou previamente inspecionado; instruções no README.
+- **Concorrência:** `revisao` inteira em `pautas`, comparada após bloqueio `FOR UPDATE`. Uma decisão ou resposta baseada em revisão antiga falha mesmo se o status retornou a `enviada`. O relógio usado pela API é lido no banco após obter o bloqueio da pauta.
+- **Núcleo privado:** a lógica transacional fica em `privado.executar`, sem permissão de execução para usuários da API. Os wrappers públicos aceitam somente a ação e seus dados autorizados; não expõem parâmetro de autor, horário ou calendário. O núcleo aceita um instante administrativo para seed e testes determinísticos; isso não fica disponível aos perfis da aplicação.
+- **Calendário:** seleção por `bloqueado_em` descendente e desempate pelo identificador, escolhendo a versão válida que conclui os cálculos do envio. A preparação administrativa confere os feriados esperados de cada ano, incluindo Sexta-feira Santa calculada pela Páscoa gregoriana. Triggers impedem alteração de versão/cobertura e inclusão, alteração ou exclusão de feriados após bloqueio. Alteração de feriado e congelamento compartilham bloqueio da linha do calendário.
+- **Dados atuais e histórico:** `dias_decisao` e `decisao_encerrada_em` são materializados ao encerrar a decisão; períodos anteriores ficam no histórico. O evento guarda nome do autor e nome do jornalista escolhido para apresentar autoria sem expor o cadastro de outros perfis. O calendário usado e ambas as avaliações de antecedência permanecem registrados.
+- **Consultas:** Models percorrem páginas de resultados do PostgREST, evitando cortar silenciosamente listas e histórico no limite padrão de resposta. A aplicação foi dimensionada para o volume do desafio; não há busca ou filtros opcionais adicionados.
+- **Sessão:** `@supabase/ssr`, cookies e proxy de renovação no Next.js 16; Controllers revalidam o usuário com `getUser`, inclusive nas Server Actions. Consultas dos Server Components também passam pelo Controller. Model de dados e Model de sessão são exclusivos do servidor. Não há cache compartilhado dos dados privados.
+- **Formulários:** validação com Zod no Controller e verificação independente no SQL. Telefone com DDD, campos limitados e sem marcadores; evento exige data civil válida/local; URL publicada usa http/https sem credenciais. Campos controlados preservam preenchimento quando a Server Action retorna erro, sem depender do reset de formulários do React. Envio/reenvio e decisões importantes exigem revisão e confirmação; estado pendente desabilita o envio. A confirmação apresentada no detalhe depende do histórico efetivamente carregado, não de parâmetro de sucesso na URL.
+- **Sem nova camada:** `controllers/`, `models/`, `app/` e `components/` têm responsabilidades concretas. Sem repositórios, serviços de negócio ou interfaces vazias adicionais.
+- **Demonstração:** cinco usuários criados manualmente no Auth com e-mail confirmado; SQL liga os perfis por e-mail. Botões demo executam login real e só são habilitados por configuração do servidor. A senha demo não vai ao navegador nem ao Git. Só usar em projeto com dados fictícios.
+- **Seed:** 60 pautas nas 12 secretarias, com todos os status, períodos de devolução, reenvios, produção aberta, publicações, arquivamentos e atrasos, além de envios atuais. Usa datas relativas ao relógio da execução e falha explicitamente se não houver cobertura; não pode ser repetido sem revisão manual e não apaga dados para reexecutar.
+- **Interface:** CSS/Tailwind com paleta de azul e verde, estados nomeados, foco visível, botões com área de toque e formulários em uma coluna no celular. Datas no fuso municipal; alerta de antecedência separado de atraso da Secom. Painel com referências e denominadores aprovados, sem somar pendências globais às mensais.
+- **Ferramentas:** Vitest, PGlite para PostgreSQL local, Testing Library/JSDOM para formulários e Playwright com Chrome instalado para desktop/celular. Prettier usado no código para legibilidade, sem reformatar o enunciado. O Next.js acrescentou automaticamente ao fim do AGENTS.md seus blocos de orientação da versão instalada; o texto original do desafio não mudou.
+
+### Validação, limites e bloqueio externo
+
+Os testes locais executam os mesmos arquivos SQL da entrega, com uma representação isolada do serviço Auth apenas para fornecer identidades. Não usam dados de um projeto Supabase existente. Casos comuns verificam TypeScript e SQL; testes adicionais exercitam RLS com papel `authenticated`, privilégios, primeira resposta, transições, revisão desatualizada, calendário e seed. O detalhe da execução mais recente fica em `PROGRESSO.md`.
+
+A revisão no navegador cobre páginas públicas e redirecionamentos sem configuração, além de lista/histórico em renderização isolada com fixtures claramente identificadas como teste. Esses testes não representam validação de login bem-sucedido, cookies de sessão reais, telas autenticadas integradas ou aparelho físico.
+
+**Bloqueio:** não há `.env.local`, URL/chave do projeto nem senha demo configuradas na pasta. Não foi aplicado SQL em banco remoto. O comando `npm run test:supabase` recusa execução sem essas variáveis e fornece o motivo; não pode ser reportado como aprovado. Resta configurar o serviço e executar o roteiro do README. Teste de concorrência entre conexões simultâneas no PostgreSQL/Supabase real também está pendente; localmente a revisão desatualizada é verificada.
+
+### Como a IA foi usada
+
+O Codex inspecionou os arquivos, implementou código e SQL, preparou dados fictícios, escreveu e executou testes locais, corrigiu falhas encontradas e produziu documentação. As regras de negócio vieram das decisões aprovadas por Arthur. O código e os resultados ficam versionados para revisão e defesa na entrevista; não foi alegada validação de integrações ou permissões remotas sem acesso ao serviço.

@@ -27,3 +27,85 @@ Aguardar revisão de Arthur da consolidação documental. Não iniciar a etapa 2
 ### Verificação
 
 Somente documentação alterada. Enunciado original do AGENTS.md preservado por comparação exata. Regras e exemplos são critérios para validação futura: nenhuma funcionalidade, teste de equivalência ou permissão do banco foi implementado ou executado nesta consolidação. Nenhuma dependência instalada, SQL executado ou commit realizado.
+
+## 21/12/2026 — Etapa 2 iniciada: base executável
+
+Arthur autorizou o início da etapa 2, limitado neste bloco à base do projeto. O registro anterior da etapa 1 permanece como histórico do planejamento.
+
+### Criado
+
+- Next.js 16.5.3 com App Router, React/React DOM 19.3.1, TypeScript 5.9.3, Tailwind/PostCSS 4.3.5 e ESLint 9.39.5 com configuração do Next.js.
+- npm e `package-lock.json` para instalação reproduzível; `.nvmrc` com Node.js 22.16.0 e requisito de Node 22 no `package.json`.
+- Scripts `dev`, `lint`, `build` e `start`; TypeScript estrito, alias `@/*` e raiz explícita do Turbopack para não considerar projetos vizinhos no Desktop.
+- Página inicial em português em `app/page.tsx`, layout com idioma `pt-BR`, metadados e CSS global com Tailwind. Sem fontes remotas necessárias ao build.
+- `.gitignore` para dependências, builds, logs e arquivos `.env*`, exceto `.env.example` sem credenciais. Nenhuma variável é necessária neste bloco.
+- `README.md` com instalação, execução e verificações. Configuração montada diretamente para preservar documentação e repositório existentes, sem executar gerador ou reinicializar o Git.
+- Apenas a View tem responsabilidade concreta neste bloco. Não criar pastas ou arquivos vazios de Controllers, Models ou componentes.
+
+### Verificações executadas e resultados
+
+- Ambiente confirmado: Node.js 22.16.0 e npm 10.9.2.
+- `npm install` e posterior `npm ci`: concluídos. A auditoria automática da instalação reportou 0 vulnerabilidades naquele momento; isso não é uma auditoria funcional ou de segurança da aplicação.
+- `npm run lint`: aprovado, sem erros nem avisos, com `--max-warnings=0`. O primeiro lint apontou exportação anônima no PostCSS; corrigida antes da verificação final.
+- `npm run build`: aprovado, incluindo TypeScript e geração estática da página inicial. O aviso inicial sobre lockfile fora do repositório foi resolvido com a raiz do Turbopack explícita.
+- Servidor de produção iniciado temporariamente em `127.0.0.1:3100`: página inicial respondeu HTTP 200, com título esperado e idioma `pt-BR`; CSS compilado do Tailwind respondeu HTTP 200 e contém a classe usada na página. Servidor encerrado após a verificação.
+- Conferência dos requisitos `engines` das dependências instaladas aplicáveis ao sistema: nenhuma incompatibilidade declarada com Node.js 22.16.0.
+- `git check-ignore`: confirmou dependências, builds e arquivos de ambiente ignorados; `.env.example` permanece disponível para versionamento. `git diff` confirmou AGENTS.md e DECISOES.md sem alterações neste bloco; `.git` preservado.
+
+### Limitação da ferramenta de lint
+
+O npm avisa que ESLint 9.39.5 está fora de suporte. A tentativa de usar ESLint 10.17.0 trouxe dependências que exigem Node.js 22.18 e conflitos de dependências pares com plugins usados pela configuração do Next.js. A versão 9.39.5 foi mantida por compatibilidade com Node.js 22.16.0 e com os plugins, sem ignorar requisitos de instalação. Revisar a atualização em bloco futuro se o requisito de Node ou as dependências mudarem. O aviso é da instalação; a execução final de lint passou sem avisos.
+
+### Ainda não implementado ou validado
+
+- Supabase, SQL, RLS, autenticação e regras de negócio não foram implementados neste bloco; testes de regras, equivalência TypeScript/SQL e permissões continuam pendentes.
+- Não houve inspeção visual em navegador nem teste de uso no celular; a verificação da página foi por HTTP e HTML/CSS.
+- Nenhum commit, push ou deploy realizado. A etapa 2 como um todo não está concluída.
+
+### Como abrir e próximo passo
+
+Na pasta do projeto, executar `npm run dev` e abrir http://localhost:3000; encerrar com Ctrl+C. Para outra instalação, executar `npm ci` antes. Aguardar Arthur testar a página e responder antes de iniciar outro bloco da etapa 2.
+
+## 21/12/2026 — Implementação autônoma: fluxo preparado e validação local
+
+Arthur autorizou avançar sem aguardar “feito”, fazer commits coerentes e push somente da branch `feat/implementacao-secom`. A orientação de espera dos registros anteriores ficou temporariamente substituída por essa autorização.
+
+### Implementado
+
+- Etapa 2: integração preparada com Supabase SSR, sessão, login/logout, proteção por perfil, envio validado e SQL com seis tabelas/RLS. Nenhum banco remoto foi alterado.
+- Etapa 3: fila por vencimento, registro pelo Editor em nome da secretaria/canal, decisões com revisão/confirmação, devolução/correções/reenvio, briefing/histórico, atribuição e publicação com link. Banco confere papel, vínculo, status e revisão; campos ficam preenchidos quando a ação retorna erro.
+- Etapa 4: painel mensal com referências/denominadores aprovados e resumo de pendências de todos os meses; calendário preparado/congelado 2026–2027, 12 secretarias, vínculo de usuários demo por e-mail e seed de 60 pautas com histórico e todos os status. README detalha preparação e demonstração; DECISOES.md registra escolhas e uso de IA.
+- Etapa 5: verificações locais de regras, SQL, RLS, formulários e partes da interface. A validação integrada no Supabase real permanece pendente; não declarar as etapas funcionais concluídas nesse ambiente.
+- Refinamento visual após inspeção de screenshots, incluindo foco visível, layout móvel e separação entre título/data no histórico.
+
+### Resultados efetivamente verificados
+
+| Verificação | Resultado |
+|---|---|
+| `npm test` | 82 testes aprovados em 6 arquivos: TypeScript/SQL, transições, preservação de dados, pausas/saldo, atrasos, calendário, seed, RLS, gravações diretas, revisão desatualizada, indicadores e formulários. |
+| `npm run lint` | Aprovado, sem erros/avisos (`--max-warnings=0`). |
+| `npm run build` | Aprovado, com TypeScript e rotas públicas/dinâmicas. |
+| `npm run typecheck` | Aprovado. |
+| `npm run test:e2e` | 6 casos aprovados no Chrome, entre desktop e viewport de celular: páginas públicas, teclado, configuração ausente, proteção das rotas e componentes de lista/histórico com fixtures de teste identificadas. |
+| Seed em PostgreSQL local | 60 pautas, 12 secretarias, cinco status e reenvios; segunda execução recusada sem apagar dados. |
+| Requisitos das dependências | Nenhuma dependência instalada aplicável ao Windows declarou engines incompatíveis com Node.js 22.16.0. |
+| `npm run test:supabase` | Bloqueado por ausência de `.env.local`, URL/chave pública e senha demo. Nenhum teste remoto foi executado ou aprovado. |
+| Enunciado original | Conferido contra `main`: conteúdo idêntico. Next.js acrescentou apenas seus blocos automáticos no fim do AGENTS.md. |
+| Segredos | Apenas `.env.example` sem credenciais está versionado. Busca nos arquivos revisados não encontrou secret key ou chave privada; referências a `service_role` são proibições documentais. |
+
+Os testes de SQL usam PGlite, um PostgreSQL embarcado e isolado; apenas a fonte de identidades Auth é preparada pelo teste. Não equivalem à validação do serviço Supabase Auth/PostgREST. O teste de concorrência local confirma rejeição de revisão antiga; disputa real entre conexões simultâneas está pendente. Screenshots de entrada e componentes foram inspecionados; nenhuma tela autenticada integrada foi simulada para alegar conclusão.
+
+### Bloqueios e limitações
+
+- Não existe `.env.local` e não há configuração do Supabase nesta pasta. Não foi usado acesso a outros projetos, nem solicitado um projeto arbitrário por conta própria.
+- Ainda precisam de verificação real: autenticação/cookies, todo o roteiro entre perfis, chamadas pela API do Supabase, concorrência entre conexões e uso em aparelho físico.
+- Permanecem as limitações aprovadas: calendário fixado, cobertura 2026–2027, datas inteiras, espera externa anterior ao cadastro não medida, sem reatribuição/reabertura/correção de link publicado. Sem recursos opcionais, IA no formulário, deploy ou merge na main.
+- O aviso de suporte do ESLint 9 na instalação permanece documentado; lint e build não foram enfraquecidos para passar.
+
+### Git
+
+Branch de trabalho: `feat/implementacao-secom`, criada preservando alterações locais. Commits de implementação: `a3948a0` (base), `14ec27c` (banco/regras/testes) e `17da359` (sessão/telas/painel/testes). Documentação será incluída em commit próprio; resultado do push registrado no fechamento abaixo. Nenhum merge ou force push.
+
+### Próximo passo manual
+
+Seguir as seções 2 e 5 do README: criar/selecionar projeto exclusivo, copiar `.env.example` para `.env.local`, preencher URL/chave pública, aplicar SQL 001–003, criar os cinco usuários Auth confirmados, executar 004 e opcionalmente 005, configurar a senha demo e reiniciar. Executar `npm run test:supabase` e o roteiro completo Saúde → Editor → Saúde → Editor → Jornalista → Gestor, incluindo isolamento por Obras. Para abrir agora: `npm run dev` e http://localhost:3000.
