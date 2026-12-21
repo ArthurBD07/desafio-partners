@@ -109,3 +109,11 @@ Branch de trabalho: `feat/implementacao-secom`, criada preservando alterações 
 ### Próximo passo manual
 
 Seguir as seções 2 e 5 do README: criar/selecionar projeto exclusivo, copiar `.env.example` para `.env.local`, preencher URL/chave pública, aplicar SQL 001–003, criar os cinco usuários Auth confirmados, executar 004 e opcionalmente 005, configurar a senha demo e reiniciar. Executar `npm run test:supabase` e o roteiro completo Saúde → Editor → Saúde → Editor → Jornalista → Gestor, incluindo isolamento por Obras. Para abrir agora: `npm run dev` e http://localhost:3000.
+
+### Fechamento do Git e envio remoto
+
+- Commits locais: `a3948a0` (base), `14ec27c` (SQL/regras/testes), `17da359` (sessão/telas/painel) e `3b4d61b` (documentação). Este fechamento fica em commit documental adicional.
+- O push por Git foi tentado, mas ficou aguardando o Git Credential Manager. A tentativa sem interação confirmou: “Cannot prompt because user interactivity has been disabled” e “unable to get password from user”. Nenhum push foi confirmado.
+- O conector GitHub consegue consultar este repositório, mas suas operações disponíveis não transportam os commits Git locais. Não recriei o histórico por outro caminho nem alterei a main.
+- Ao retornar, autentique o GitHub quando o Git Credential Manager solicitar e execute `git push -u origin feat/implementacao-secom`. Todos os commits permanecem nesta branch local; não é necessário refazer a implementação.
+- Verificações finais: 82 testes Vitest e 6 casos de navegador aprovados; lint, TypeScript e build aprovados. Após a pequena correção visual da data do histórico no celular, build e os 6 casos de navegador foram repetidos com sucesso.
