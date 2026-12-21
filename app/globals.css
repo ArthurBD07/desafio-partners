@@ -564,4 +564,8 @@ tbody th {
   .historico .entre {
     display: block;
   }
+  .historico .entre time {
+    display: block;
+    margin-top: 0.3rem;
+  }
 }
