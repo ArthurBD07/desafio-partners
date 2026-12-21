@@ -117,3 +117,54 @@ Seguir as seções 2 e 5 do README: criar/selecionar projeto exclusivo, copiar `
 - O conector GitHub consegue consultar este repositório, mas suas operações disponíveis não transportam os commits Git locais. Não recriei o histórico por outro caminho nem alterei a main.
 - Ao retornar, autentique o GitHub quando o Git Credential Manager solicitar e execute `git push -u origin feat/implementacao-secom`. Todos os commits permanecem nesta branch local; não é necessário refazer a implementação.
 - Verificações finais: 82 testes Vitest e 6 casos de navegador aprovados; lint, TypeScript e build aprovados. Após a pequena correção visual da data do histórico no celular, build e os 6 casos de navegador foram repetidos com sucesso.
+
+## 21/12/2026 — Revisão independente no Cloud após o push
+
+Arthur enviou a branch `feat/implementacao-secom` ao GitHub. A revisão partiu
+exatamente do commit `782fa2d`, em checkout separado, preservando o Windows e
+sem merge na main.
+
+### Conferência do relato da implementação
+
+- Os 82 testes originais foram repetidos e passaram.
+- Lint sem avisos e build de produção passaram na base publicada.
+- Os 6 testes de navegador passaram no Chromium do Cloud, com adaptação local
+  do comando Windows e do executável. Cobrem entrada sem configuração, rotas
+  protegidas e lista/histórico isolados; não o fluxo autenticado no Supabase.
+- Capturas da entrada desktop e dos componentes em viewport móvel foram
+  inspecionadas. Não representam telas autenticadas integradas.
+- Node.js 22.16.0 foi instalado em diretório de ferramentas do Cloud para usar
+  a mesma versão especificada no projeto, em vez do Node 24 padrão da máquina.
+
+### Acréscimos de validação nesta branch
+
+- `tests/fixtures/prazos-independentes.json`: os 50 resultados esperados
+  preparados na frente independente e conferidos por Python antes da revisão.
+- `tests/prazos-independentes.test.ts`: executa os 50 casos em TypeScript e os
+  mesmos 50 no SQL real em PGlite, mais uma verificação de correspondência do
+  calendário. Inclui feriados, limite de cinco dias, reenvios, pausas, 2028 e
+  meia-noite em São Paulo.
+- `playwright.config.ts`: escolhe npm/npm.cmd conforme o sistema e aceita
+  PLAYWRIGHT_EXECUTABLE_PATH para usar um navegador já instalado. O Chrome
+  continua sendo o padrão; não altera o comportamento da aplicação.
+
+### Resultados após os acréscimos
+
+- Vitest: **183/183 testes aprovados**, em 7 arquivos.
+- Navegador: **6/6 aprovados** com a configuração do próprio projeto e Chromium
+  indicado por PLAYWRIGHT_EXECUTABLE_PATH.
+- Lint e TypeScript: aprovados, sem enfraquecer verificações.
+- Build da base publicada: aprovado. Os acréscimos alteram testes/configuração
+  de testes/documentação, sem mudar código de aplicação ou SQL de produção.
+- `git diff --check`: sem problemas de whitespace.
+
+### Limites e próximo passo
+
+Não há configuração Supabase nesta frente. Login/cookies reais, fluxo autenticado
+entre os quatro perfis, concorrência entre conexões e uso em aparelho físico
+continuam pendentes. Esses resultados não equivalem à aprovação integrada do
+sistema. Continuar pela configuração descrita no README, seguida de
+`npm run test:supabase` e do roteiro manual completo.
+
+Branch da revisão: `test/revisao-implementacao`. Alterações propostas para
+`feat/implementacao-secom`, sem merge automático e sem alteração na main.
