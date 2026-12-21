@@ -1,25 +1,29 @@
 # Progresso do projeto
 
-## 21/12/2026 — Etapa 1 em andamento (sem código)
+## 21/12/2026 — Etapa 1 consolidada, aguardando revisão final
 
-### Definido e aprovado
+### Definido e documentado
 
-- Arquitetura MVC adaptada ao Next.js, sem camadas extras, com cálculos em `models/prazos.ts`.
-- Telas e ações essenciais de Secretaria, Editor, Jornalista e Gestor; prioridade ao celular para Secretaria e à clareza dos prazos para Editor.
-- Estados de carregamento, listas vazias, erros, confirmações e tratamento de decisão simultânea por outro editor.
-- Correções durante a devolução, reenvio com resposta obrigatória, revalidação e histórico na mesma transação.
-- Preservação do envio original, primeira resposta e avaliações de antecedência; indicador “Eventos com antecedência no envio original” separado dos alertas operacionais posteriores.
+- MVC adaptado ao Next.js, sem camadas extras: Views, Controllers e Models; banco como autoridade dos prazos, com implementações equivalentes em TypeScript e SQL e os mesmos casos de teste.
+- Telas e ações dos quatro perfis, Secretaria com prioridade ao celular, prazos claros para Editor e estados de carregamento, vazio, erro e confirmação.
+- Devolução com correção dos campos autorizados, resposta obrigatória, revalidação, histórico antes/depois e reenvio transacional; envio original e primeira resposta preservados.
+- Arquivamento exclusivo do Editor nos três status aprovados, preservando motivo, histórico, atribuição, aprovação e tempo de decisão. Estados finais encerrados; correção de link publicado indisponível.
+- Contagem por datas úteis em São Paulo, períodos devolvidos excluídos, saldo com mínimo de um dia por reenvio e atrasos anteriores preservados. Limitação das datas inteiras e exemplos registrados.
+- Indicadores mensais com referências, denominadores e pendentes definidos; resultados atualizados na consulta. Resumo “Pendências atuais — todos os meses” separado do filtro e das somas mensais.
+- Modelagem de seis tabelas, relacionamentos, controles atuais e históricos, permissões por perfil e operações transacionais consolidados em `DECISOES.md`.
+- Calendários versionados com cobertura inicial 2026–2027, preparados e congelados antes da disponibilização. Banco escolhe versão válida mais recente no envio e a fixa por pauta; cobertura desconhecida gera erro explícito. Correções não migram pautas antigas automaticamente.
+- Recebimentos por telefone/WhatsApp medidos a partir do cadastro, sem medir espera anterior. Reatribuição fora desta versão.
 
-### Pendente na etapa 1
+### Impedimentos e detalhes de implementação
 
-- Detalhar a modelagem do banco: campos, relacionamentos, restrições, permissões e funções transacionais, incluindo armazenamento do histórico e das avaliações preservadas.
-- Revisar e definir as demais suposições do planejamento.
-- Definir datas de referência dos indicadores mensais e o significado preciso de “atrasadas” e “tempo médio”.
+- Nenhuma decisão de negócio identificada como impedimento para iniciar a etapa 2 após revisão final e solicitação de Arthur.
+- Tipos SQL, índices, nomes finais, detalhes estruturados do histórico, mecanismos de concorrência, validação de campos e testes serão definidos na implementação dentro das regras aprovadas.
+- Acessos ao Supabase, ambiente e usuários ainda não foram verificados; preparação operacional ocorrerá quando necessária na etapa autorizada.
 
 ### Próximo passo
 
-Aguardar a revisão de Arthur. Após solicitação, continuar a modelagem do banco e as suposições na etapa 1, ainda sem implementar código. A etapa 2 não foi iniciada.
+Aguardar revisão de Arthur da consolidação documental. Não iniciar a etapa 2 sem solicitação. A revisão da etapa 1 não implica autorização automática para implementar.
 
 ### Verificação
 
-Alterações apenas documentais. Enunciado original preservado por comparação exata. Nenhuma funcionalidade implementada, dependência instalada ou teste funcional executado nesta atualização.
+Somente documentação alterada. Enunciado original do AGENTS.md preservado por comparação exata. Regras e exemplos são critérios para validação futura: nenhuma funcionalidade, teste de equivalência ou permissão do banco foi implementado ou executado nesta consolidação. Nenhuma dependência instalada, SQL executado ou commit realizado.
