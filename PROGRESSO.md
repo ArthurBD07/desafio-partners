@@ -1,5 +1,26 @@
 # Progresso do projeto
 
+## 22/12/2026 — Validação no Supabase real informada por Arthur
+
+Este registro atualiza a situação dos bloqueios e próximos passos anteriores, mantidos abaixo como histórico. Os resultados desta seção foram executados e confirmados por Arthur; não foram reexecutados pelo Codex neste passo.
+
+### Testes e verificações confirmados
+
+- SQL 001–005 aplicados no Supabase real e cinco usuários demo criados.
+- `npm run test:supabase`: aprovado.
+- Fluxo manual confirmado: Saúde envia a pauta; Editor devolve; Saúde corrige o telefone e responde; Editor aprova e atribui; Jornalista publica; Saúde copia o link.
+- Histórico conferido, incluindo os valores anterior e novo do telefone corrigido.
+- Gestor acessou o painel mensal com dados reais do ambiente demo. Os totais do painel ainda não foram reconciliados manualmente.
+
+### Pendências e próximo passo
+
+- Publicação na Vercel e conferência online.
+- Reconciliação manual dos totais do painel.
+- Teste em celular físico.
+- Teste de concorrência entre conexões.
+
+Aguardar solicitação de Arthur para o próximo passo. Neste passo, somente este documento foi atualizado: sem alteração de código, execução de testes, commit ou push. Nenhuma credencial ou conteúdo de `.env.local` foi copiado para a documentação.
+
 ## 21/12/2026 — Etapa 1 consolidada, aguardando revisão final
 
 ### Definido e documentado
