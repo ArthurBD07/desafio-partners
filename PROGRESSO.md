@@ -1,5 +1,35 @@
 # Progresso do projeto
 
+## 22/12/2026 — Arquivamento na Vercel confirmado por Arthur
+
+Arthur confirmou na Vercel o arquivamento pelo Editor de uma pauta em `enviada`, com motivo, autoria, transição e atraso anterior registrados no histórico. O Codex não reexecutou esse teste. Arquivamentos a partir de `devolvida` e `em_producao` não foram testados no ambiente real.
+
+Permanecem pendentes a concorrência entre conexões e a conferência manual dos totais do painel, sem aprovação declarada. Este registro atualiza a pendência geral de arquivamento dos registros anteriores, preservados abaixo como histórico.
+
+As atualizações documentais incluem a URL pública e os testes anteriores em localhost com Supabase real, na Vercel e em celular físico, detalhados na seção seguinte e no README. Arthur autorizou conferir o diff, fazer commit somente de `README.md` e `PROGRESSO.md` e enviá-lo para `feat/implementacao-secom`, sem alterar código, incluir credenciais ou fazer merge na `main`.
+
+## 22/12/2026 — Produção e teste em celular físico confirmados por Arthur
+
+Produção: [desafio-partners.vercel.app](https://desafio-partners.vercel.app).
+
+Este registro atualiza as pendências dos registros anteriores, preservados abaixo como histórico. Os resultados foram executados e informados por Arthur; não foram reexecutados pelo Codex neste passo.
+
+### Verificações confirmadas por ambiente
+
+- **Localhost com Supabase real:** fluxo completo — Saúde envia; Editor devolve; Saúde corrige o telefone e responde; Editor aprova e atribui; Jornalista publica; Saúde copia o link. Histórico e valores anterior/novo do telefone conferidos; Gestor acessou o painel mensal com dados do ambiente demo. SQL 001–005 aplicados, cinco usuários demo criados e `npm run test:supabase` aprovado, conforme registro anterior.
+- **Vercel:** login de Saúde, Obras e Gestor; leitura da pauta publicada; histórico; bloqueio de acesso de Obras à pauta da Saúde.
+- **Celular físico:** login como Saúde e abertura e leitura de uma pauta.
+
+O fluxo completo foi testado em localhost com Supabase real. As verificações na Vercel e no celular físico se limitam aos itens acima.
+
+### Pendências e próximo passo
+
+- Concorrência entre conexões.
+- Arquivamento no ambiente real.
+- Conferência manual dos totais do painel.
+
+Esses três testes permanecem pendentes, sem aprovação declarada. Aguardar solicitação de Arthur para o próximo passo. Neste passo, somente `README.md` e `PROGRESSO.md` foram atualizados, sem alteração de código, execução de testes, commit ou push. Nenhuma credencial ou conteúdo de `.env.local` foi incluído.
+
 ## 22/12/2026 — Validação no Supabase real informada por Arthur
 
 Este registro atualiza a situação dos bloqueios e próximos passos anteriores, mantidos abaixo como histórico. Os resultados desta seção foram executados e confirmados por Arthur; não foram reexecutados pelo Codex neste passo.

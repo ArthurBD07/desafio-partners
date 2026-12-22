@@ -4,7 +4,17 @@ Sistema de avaliação para organizar sugestões das secretarias até a publica�
 
 ## Estado da entrega
 
-Implementados: sessão com Supabase Auth, telas dos quatro perfis, envio/correção/devolução/aprovação/arquivamento/publicação, histórico, prazos, painel e seed. SQL e regras foram executados em PostgreSQL local via PGlite, com testes de permissões. O projeto Supabase remoto **ainda não foi configurado nem validado**: não há credenciais nesta pasta. As telas autenticadas precisam dessa configuração para uso real. Não há login falso, banco local substituindo o Supabase da aplicação ou dados simulados apresentados como integração.
+Produção: [desafio-partners.vercel.app](https://desafio-partners.vercel.app).
+
+Implementados: sessão com Supabase Auth, telas dos quatro perfis, envio/correção/devolução/aprovação/arquivamento/publicação, histórico, prazos, painel e seed. SQL 001–005 aplicados no Supabase real, cinco usuários demo criados e `npm run test:supabase` aprovado, conforme confirmação de Arthur.
+
+Arthur confirmou o fluxo completo em localhost com Supabase real: Saúde envia; Editor devolve; Saúde corrige o telefone e responde; Editor aprova e atribui; Jornalista publica; Saúde copia o link. O histórico e os valores anterior/novo do telefone foram conferidos. O Gestor acessou o painel mensal com dados do ambiente demo.
+
+Na Vercel, foram confirmados login de Saúde, Obras e Gestor, leitura da pauta publicada, histórico e bloqueio de acesso de Obras à pauta da Saúde. Em celular físico, foram confirmados login como Saúde e abertura e leitura de uma pauta. Esses resultados foram informados por Arthur; não significam que o fluxo completo foi repetido na Vercel ou no celular.
+
+Arthur também confirmou na Vercel o arquivamento pelo Editor de uma pauta em `enviada`, com motivo, autoria, transição e atraso anterior registrados no histórico. Arquivamentos a partir de `devolvida` e `em_producao` não foram testados no ambiente real.
+
+Permanecem pendentes: concorrência entre conexões e conferência manual dos totais do painel. Esses testes não estão declarados como aprovados.
 
 ## 1. Instalação e execução
 
@@ -102,7 +112,7 @@ npm start
 
 ## 6. Limitações conhecidas
 
-- Ainda falta validação integrada no Supabase real e em celular físico. O banco local não verifica comportamento do serviço Auth/PostgREST nem concorrência entre conexões simultâneas; testa a revisão desatualizada e executa o bloqueio previsto no SQL.
+- Concorrência entre conexões e conferência manual dos totais do painel ainda não foram validados. Arquivamento no ambiente real foi confirmado apenas a partir de `enviada`; a partir de `devolvida` e `em_producao` permanece não testado. O teste local de revisão desatualizada não equivale à disputa entre conexões simultâneas. A validação em celular físico cobriu login como Saúde e abertura e leitura de uma pauta.
 - Calendário inicial 2026–2027. Cálculo sem cobertura falha, sem presumir feriados. Versões futuras não corrigem automaticamente pautas existentes. Migração de calendário exigirá decisão explícita futura.
 - Dias úteis inteiros, não horas efetivas: exclui dia do envio/reenvio e inclui dia útil posterior da devolução/decisão. Primeira resposta, prazo atual e acumulado são medidas distintas; mínimo de 1 dia no reenvio não apaga atraso.
 - Telefone/WhatsApp medidos a partir do cadastro; espera anterior não é medida.
@@ -112,4 +122,4 @@ npm start
 
 ## Uso de IA
 
-O Codex ajudou no planejamento, implementação, testes e documentação seguindo decisões revisadas por Arthur. Os arquivos e testes estão disponíveis para revisão; as limitações acima distinguem o que foi executado localmente do que ainda depende de configuração real. Detalhes e justificativas em `DECISOES.md`.
+O Codex ajudou no planejamento, implementação, testes e documentação seguindo decisões revisadas por Arthur. Os arquivos e testes estão disponíveis para revisão; os registros acima distinguem os ambientes validados e os testes ainda pendentes. Detalhes e justificativas em `DECISOES.md`.
