@@ -25,7 +25,7 @@ npm ci
 npm run dev
 ```
 
-Abra http://localhost:3000 e clique em “Acessar a central”. Sem configuração, a entrada informa o que falta. Encerre o servidor com Ctrl+C. Não é necessário instalar PostgreSQL para executar os testes locais.
+Abra http://localhost:3000; a página inicial encaminha diretamente ao login. Sem configuração, a entrada informa o que falta. Encerre o servidor com Ctrl+C. Não é necessário instalar PostgreSQL para executar os testes locais.
 
 ## 2. Configurar o Supabase
 
@@ -123,3 +123,13 @@ npm start
 ## Uso de IA
 
 O Codex ajudou no planejamento, implementação, testes e documentação seguindo decisões revisadas por Arthur. Os arquivos e testes estão disponíveis para revisão; os registros acima distinguem os ambientes validados e os testes ainda pendentes. Detalhes e justificativas em `DECISOES.md`.
+
+
+## Pesquisa de pautas
+
+Na fila ou em “Minhas pautas”, use o campo de pesquisa para procurar palavras
+no título, descrição ou nome da secretaria. A busca ignora maiúsculas e acentos,
+aceita várias palavras e pode ser combinada com a situação. “Limpar” retorna à
+lista completa disponível para o perfil. Os filtros ficam na URL e a ordenação
+por prazo permanece. A pesquisa não concede acesso a outras secretarias: o
+Controller recebe somente os registros já autorizados pelo Supabase/RLS.

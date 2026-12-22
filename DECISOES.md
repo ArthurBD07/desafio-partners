@@ -385,3 +385,27 @@ A revisão no navegador cobre páginas públicas e redirecionamentos sem configu
 ### Como a IA foi usada
 
 O Codex inspecionou os arquivos, implementou código e SQL, preparou dados fictícios, escreveu e executou testes locais, corrigiu falhas encontradas e produziu documentação. As regras de negócio vieram das decisões aprovadas por Arthur. O código e os resultados ficam versionados para revisão e defesa na entrevista; não foi alegada validação de integrações ou permissões remotas sem acesso ao serviço.
+
+
+## 22/12/2026 — Revisão visual e pesquisa solicitadas por Arthur
+
+Arthur pediu uma melhoria significativa do frontend, especialmente da entrada,
+e pesquisa nas pautas. Isso autoriza incluir a pesquisa que havia ficado fora
+do escopo inicial; os registros anteriores descrevem o planejamento daquela data.
+
+A entrada passa a abrir diretamente no login, sem uma página intermediária e sem
+as frases promocionais anteriores. A interface usa identidade institucional em
+verde, navegação lateral no desktop, navegação adaptada ao celular, listas
+compactas, formulários e histórico com a mesma hierarquia visual. A tabela de
+pautas reorganiza as linhas no celular sem cortar as informações essenciais.
+
+A pesquisa usa GET (q/status), é executada no servidor e combina palavras no
+título, descrição e secretaria, ignorando acentos e caixa. O Model puro apenas
+filtra o conjunto já retornado com sessão/RLS; o Controller não usa credenciais
+privilegiadas. Mantém ordenação, mostra resultados vazios e aceita limpar os
+filtros. Não há SQL dinâmico, migração ou alteração das permissões.
+
+A escala atual é de cerca de 60 pautas por mês. Filtrar o conjunto autorizado em
+memória é simples e evita duplicar a lógica de autorização. Com crescimento
+significativo, a busca deve ser paginada no banco, mantendo RLS e critérios
+equivalentes. Essa evolução não foi adicionada agora.

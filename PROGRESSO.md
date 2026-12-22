@@ -1,5 +1,43 @@
 # Progresso do projeto
 
+## 22/12/2026 — Revisão visual e pesquisa de pautas
+
+Implementação na branch `feat/interface-pesquisa`, a partir da main `2268f22`.
+Arthur solicitou melhoria significativa do frontend e pesquisa nas pautas.
+
+### Alterado
+
+- Entrada direta no login, sem página intermediária ou as frases promocionais.
+- Identidade visual institucional em verde, marca tipográfica, navegação lateral
+  com indicação da página ativa no desktop e navegação adaptada ao celular.
+- Lista compacta no desktop e linhas reorganizadas no celular, com título,
+  secretaria, situação, prazo e data. Formulários, detalhe, histórico e painel
+  usam a mesma escala de tipografia, campos, divisórias e cores.
+- Pesquisa por título, descrição e secretaria, com botão Pesquisar, filtro de
+  situação, contagem e limpeza. Ignora acentos/maiúsculas e combina palavras.
+- Filtros GET ficam na URL. O Model filtra apenas o conjunto já autorizado por
+  sessão/RLS e mantém a ordenação. Nenhuma alteração de SQL ou permissões.
+- Testes de busca, parâmetros inválidos, ordem, conjunto de entrada restrito,
+  rótulos acessíveis, limpeza dos campos e estado sem resultado.
+
+### Verificações executadas no Cloud
+
+- Node 22.16.0; Vitest: **98 testes aprovados em 8 arquivos** (82 existentes e
+  16 de pesquisa/interface). A bateria independente do PR #2 é separada e não
+  está incluída nesta contagem.
+- **8 testes de navegador aprovados**, em desktop e viewport de celular:
+  entrada direta, teclado, configuração ausente, proteção de rotas, componentes
+  de lista/histórico e pesquisa sem resultado com fixtures identificadas.
+- Lint sem avisos, TypeScript, build de produção e diff sem erros aprovados.
+- Capturas de entrada e de componentes em desktop/celular inspecionadas.
+
+Os testes de componentes usam fixtures identificadas, sem simular autenticação
+integrada. Esta revisão não altera o site publicado automaticamente: falta
+revisão da prévia, integração e conferência da pesquisa com sessão real depois
+do deploy. Os resultados anteriores do Supabase/produção continuam históricos;
+não significam que a nova pesquisa já foi testada na versão publicada.
+
+
 ## 22/12/2026 — Arquivamento na Vercel confirmado por Arthur
 
 Arthur confirmou na Vercel o arquivamento pelo Editor de uma pauta em `enviada`, com motivo, autoria, transição e atraso anterior registrados no histórico. O Codex não reexecutou esse teste. Arquivamentos a partir de `devolvida` e `em_producao` não foram testados no ambiente real.

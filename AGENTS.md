@@ -51,6 +51,8 @@ Next.js (App Router) + TypeScript + Tailwind, Supabase (Auth, Postgres, RLS), Ve
 - **Jornalista:** "Minhas pautas", com briefing completo numa tela; marcar como publicada com o link.
 - **Gestor** (Secretário de Comunicação): painel mensal.
 
+- **Pesquisa solicitada por Arthur em 22/12:** buscar pautas por título, descrição e secretaria, com filtro de situação, ignorando acentos e maiúsculas. Aplicar somente ao conjunto já autorizado por sessão/RLS. Preservar a ordenação e permitir limpar os filtros.
+
 ## 5. Fluxo
 `enviada` → `devolvida` (volta para `enviada` quando respondida) | `em_producao` → `publicada`. Somente o Editor pode arquivar, a partir de `enviada`, `devolvida` ou `em_producao`, sempre com motivo obrigatório. Aprovar já exige escolher o jornalista. `publicada` e `arquivada` ficam encerradas nesta versão, sem novas alterações. Limitação: ainda não é possível corrigir o link de uma pauta publicada.
 

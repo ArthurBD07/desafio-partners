@@ -8,6 +8,7 @@ import {
   type Resultado,
 } from "@/controllers/acoes";
 import type { Pauta, Perfil, Secretaria } from "@/models/tipos";
+import { Icone } from "./icones";
 
 export function Logout() {
   const [resultado, action, pending] = useActionState(sair, {});
@@ -44,7 +45,7 @@ export function Login({
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   return (
-    <form action={action} className="pilha">
+    <form action={action} className="pilha login-form">
       <Erro resultado={resultado} />
       <label>
         E-mail
@@ -56,6 +57,7 @@ export function Login({
           maxLength={254}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
+          placeholder="Seu e-mail de acesso"
         />
       </label>
       <label>
@@ -68,33 +70,74 @@ export function Login({
           maxLength={200}
           value={senha}
           onChange={(e) => setSenha(e.target.value)}
+          placeholder="Sua senha"
         />
       </label>
-      <button disabled={pending || !habilitado}>
+      <button className="entrar-botao" disabled={pending || !habilitado}>
         {pending ? "Entrando…" : "Entrar no sistema"}
+        <Icone nome="seta" />
       </button>
       {demos && (
-        <fieldset disabled={pending || !habilitado}>
+        <fieldset className="acessos-demo" disabled={pending || !habilitado}>
           <legend>Acessos de demonstração</legend>
           <p className="ajuda">
-            Ambiente com dados inteiramente fictícios. O acesso é autenticado no
-            Supabase.
+            Escolha um perfil para conhecer o sistema com dados fictícios.
           </p>
-          <div className="acoes">
-            {["editor", "jornalista", "gestor", "saude", "obras"].map(
-              (v, i) => (
-                <button
-                  key={v}
-                  name="demo"
-                  value={v}
-                  formNoValidate
-                  className="secundario"
-                >
-                  {["Editor", "Jornalista", "Gestor", "Saúde", "Obras"][i]}
-                </button>
-              ),
-            )}
+          <div className="demo-perfis">
+            {[
+              {
+                id: "editor",
+                nome: "Editor",
+                descricao: "Avaliar e atribuir pautas",
+                icone: "pautas",
+              },
+              {
+                id: "jornalista",
+                nome: "Jornalista",
+                descricao: "Produzir e publicar",
+                icone: "pautas",
+              },
+              {
+                id: "gestor",
+                nome: "Gestor",
+                descricao: "Acompanhar indicadores",
+                icone: "painel",
+              },
+              {
+                id: "saude",
+                nome: "Saúde",
+                descricao: "Enviar e acompanhar",
+                icone: "mais",
+              },
+              {
+                id: "obras",
+                nome: "Obras",
+                descricao: "Enviar e acompanhar",
+                icone: "mais",
+              },
+            ].map((perfil) => (
+              <button
+                key={perfil.id}
+                name="demo"
+                value={perfil.id}
+                formNoValidate
+                className="demo-perfil"
+                aria-label={perfil.nome}
+              >
+                <span className="demo-perfil-icone">
+                  <Icone nome={perfil.icone as "pautas" | "painel" | "mais"} />
+                </span>
+                <span>
+                  <strong>{perfil.nome}</strong>
+                  <small>{perfil.descricao}</small>
+                </span>
+                <Icone nome="seta" />
+              </button>
+            ))}
           </div>
+          <p className="demo-nota">
+            Contas autenticadas · Ambiente de avaliação
+          </p>
         </fieldset>
       )}
     </form>
