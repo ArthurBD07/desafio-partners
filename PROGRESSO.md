@@ -1,5 +1,29 @@
 # Progresso do projeto
 
+## 22/12/2026 — Concorrência validada no Supabase real pelo Codex
+
+### Procedimento executado
+
+- Usada a configuração existente de `.env.local`, carregada diretamente pelo Node, sem exibir ou copiar credenciais. Execução temporária pelo terminal com o SDK Supabase instalado, sem criar ou alterar arquivos de código.
+- Criados dois clientes independentes, sem persistência de sessão, e realizados dois logins do usuário demo Editor. Confirmado que os identificadores de sessão Auth eram distintos, sem registrá-los na documentação.
+- Criada na Saúde a pauta fictícia **“TESTE — Concorrência”**, ID `8f411c53-7c1d-4a8a-87d7-7ddb32401d8e`, por `enviar_pauta`. Ambas as sessões leram o status `enviada` e a revisão `1`.
+- Disparadas em paralelo, via `Promise.all`, duas chamadas independentes de `decidir_pauta`, ambas de devolução, para a mesma pauta e revisão `1`, com textos identificando cada sessão. Inícios registrados em 22/12/2026 às 20:36:28.582 e 20:36:28.583, em `America/Sao_Paulo`.
+
+### Resultado real verificado
+
+- Sessão 1: decisão aceita. Sessão 2: rejeitada com código `P0001` e mensagem **“A pauta já foi atualizada. Recarregue e revise antes de confirmar.”**
+- Após a disputa: status `devolvida`, revisão `2` e exatamente dois eventos — um `envio` e uma `devolucao` (`enviada` → `devolvida`), com autoria do Editor conferida. A tentativa rejeitada não duplicou a transição nem incrementou novamente a revisão.
+- Encerramento pela função pública de decisão, usando a revisão atual: pauta arquivada com motivo explicando o teste, sem exclusão. Consulta final confirmou status `arquivada`, revisão `3` e exatamente três eventos: `envio`, `devolucao` e `arquivamento` (`devolvida` → `arquivada`). O motivo ficou preservado no histórico. As duas sessões do teste foram encerradas.
+- A primeira tentativa do procedimento parou antes de criar qualquer pauta: a passagem de texto acentuado pelo terminal alterou o filtro “Saúde”, causando `PGRST116` na consulta. A execução foi corrigida usando escapes Unicode e repetida com sucesso. Não houve alteração de SQL remoto nem desativação de proteções.
+
+Este teste confirma o comportamento observado de duas requisições simultâneas pela API real, com sessões independentes e a mesma revisão. Não houve instrumentação das conexões internas do pool nem indução artificial de espera por bloqueio no banco; não é um teste de carga ou de todas as combinações de decisões.
+
+### Situação e próximo passo
+
+A pendência anterior de concorrência foi validada neste cenário. Também foi verificado, no encerramento, arquivamento a partir de `devolvida`; arquivamento a partir de `em_producao` permanece não testado no ambiente real. A conferência manual dos totais do painel continua pendente, sem aprovação declarada. A pauta fictícia permanece no banco e pode participar dos indicadores; considerar esse registro na reconciliação.
+
+Somente `PROGRESSO.md` foi alterado neste passo. Nenhum SQL remoto foi alterado, dado excluído, commit, push ou merge realizado. Aguardar solicitação de Arthur para o próximo passo.
+
 ## 22/12/2026 — Arquivamento na Vercel confirmado por Arthur
 
 Arthur confirmou na Vercel o arquivamento pelo Editor de uma pauta em `enviada`, com motivo, autoria, transição e atraso anterior registrados no histórico. O Codex não reexecutou esse teste. Arquivamentos a partir de `devolvida` e `em_producao` não foram testados no ambiente real.
