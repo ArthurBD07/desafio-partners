@@ -81,6 +81,16 @@ npm run test:e2e
 
 - **Vitest/PGlite:** executa os SQL reais em PostgreSQL embarcado isolado. Somente Auth é representado por uma tabela e `auth.uid()` de teste. Verifica prazos nas duas implementações, transições, dados originais, pausas, saldo mínimo, atrasos, RLS, gravações proibidas, revisões desatualizadas, calendário e seed. Também verifica indicadores e formulários com respostas de erro controladas.
 - **Playwright:** usa Google Chrome instalado, em desktop e viewport de celular. Verifica entrada/configuração ausente, teclado, ausência de overflow e proteção das rotas. Testa lista/histórico com fixtures claramente identificadas, fora da aplicação. Não simula autenticação bem-sucedida. Se Chrome não estiver instalado, instale-o ou mude `channel` em `playwright.config.ts` para um navegador disponível; não confunda viewport com teste em aparelho físico.
+Em Linux/macOS, o executor seleciona `npm`; no Windows, `npm.cmd`. O Chrome
+continua sendo o navegador padrão. Para usar um Chromium já instalado, informe
+`PLAYWRIGHT_EXECUTABLE_PATH` com o caminho do executável antes de executar
+`npm run test:e2e` (por exemplo, `/usr/bin/chromium` no Linux).
+
+Os critérios independentes em `tests/fixtures/prazos-independentes.json` são
+executados pelo Vitest contra TypeScript e SQL em PGlite. A revisão Cloud
+confirmou 183 testes locais e 6 testes de navegador; isso não substitui a
+verificação no Supabase real.
+
 - **Supabase real:** após configurar os usuários e seed, execute:
 
 ```sh

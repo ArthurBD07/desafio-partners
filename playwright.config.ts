@@ -1,10 +1,16 @@
 import { defineConfig, devices } from "@playwright/test";
+// Mantém o Chrome padrão no Windows e permite Chromium já instalado no CI.
+const navegador = process.env.PLAYWRIGHT_EXECUTABLE_PATH
+  ? {
+      launchOptions: { executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH },
+    }
+  : { channel: "chrome" };
 export default defineConfig({
   testDir: "./tests/ui",
   fullyParallel: false,
   use: {
     baseURL: "http://127.0.0.1:3100",
-    channel: "chrome",
+    ...navegador,
     headless: true,
     trace: "retain-on-failure",
   },
@@ -15,12 +21,12 @@ export default defineConfig({
       use: {
         ...devices["iPhone 13"],
         defaultBrowserType: "chromium",
-        channel: "chrome",
+        ...navegador,
       },
     },
   ],
   webServer: {
-    command: "npm.cmd run dev -- --hostname 127.0.0.1 --port 3100",
+    command: `${process.platform === "win32" ? "npm.cmd" : "npm"} run dev -- --hostname 127.0.0.1 --port 3100`,
     url: "http://127.0.0.1:3100",
     reuseExistingServer: false,
     timeout: 90000,
