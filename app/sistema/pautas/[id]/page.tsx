@@ -4,6 +4,7 @@ import { consultarDetalhe } from "@/controllers/consultas";
 import { Compartilhar, FormDecisao, FormPauta } from "@/components/formularios";
 import { Historico, formatar, prazo, rotulos } from "@/components/pautas";
 import { acumulado, dataLocal } from "@/models/prazos";
+import { Icone } from "@/components/icones";
 
 export default async function Detalhe({
   params,
@@ -45,7 +46,7 @@ export default async function Detalhe({
   return (
     <>
       <Link className="voltar" href="/sistema">
-        ← Voltar às pautas
+        <Icone nome="voltar" /> Voltar às pautas
       </Link>
       <div className="titulo-pagina">
         <div>
@@ -58,15 +59,13 @@ export default async function Detalhe({
         </div>
       </div>
       {eventos.length > 0 && (
-        <div className="alerta" role="status">
-          Dados confirmados pelo servidor. Último registro em{" "}
-          {formatar(eventos.at(-1)!.ocorrido_em, true)}. Confira o status e o
-          histórico abaixo.
+        <div className="atualizacao" role="status">
+          Última atualização: {formatar(eventos.at(-1)!.ocorrido_em, true)}.
         </div>
       )}
       <div className="grade detalhe">
         <div className="pilha">
-          <section className="cartao">
+          <section className="cartao briefing">
             <h2>Briefing atualizado</h2>
             {atribuicao && (
               <p className="ajuda">Jornalista responsável: {atribuicao}</p>
@@ -120,7 +119,7 @@ export default async function Detalhe({
               <FormPauta pauta={p} secretarias={secretarias} editor={false} />
             </section>
           )}
-          <section className="cartao">
+          <section className="cartao secao-historico">
             <h2>Histórico da pauta</h2>
             <Historico eventos={eventos} />
           </section>

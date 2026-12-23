@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { atrasada } from "@/models/prazos";
 import type { Evento, Pauta, Secretaria } from "@/models/tipos";
+import { Icone } from "./icones";
 export const rotulos = {
   enviada: "Enviada",
   devolvida: "Devolvida",
@@ -31,49 +32,94 @@ export function ListaPautas({
   pautas,
   secretarias,
   hoje,
+  filtrando = false,
 }: {
   pautas: Pauta[];
   secretarias: Secretaria[];
   hoje: string;
+  filtrando?: boolean;
 }) {
   if (!pautas.length)
     return (
       <div className="vazio">
-        <h2>Nenhuma pauta por aqui</h2>
-        <p>As pautas disponíveis para seu perfil aparecerão nesta lista.</p>
+        <span className="vazio-icone">
+          <Icone nome={filtrando ? "busca" : "pautas"} width="28" height="28" />
+        </span>
+        <h2>
+          {filtrando ? "Nenhuma pauta encontrada" : "Nenhuma pauta por aqui"}
+        </h2>
+        <p>
+          {filtrando
+            ? "Tente outra palavra ou remova o filtro de situação."
+            : "As pautas disponíveis para seu perfil aparecerão nesta lista."}
+        </p>
       </div>
     );
   return (
-    <div className="lista">
-      {pautas.map((p) => (
-        <Link
-          className="cartao pauta"
-          key={p.id}
-          href={`/sistema/pautas/${p.id}`}
-        >
-          <div className="entre">
-            <span className={`status ${p.status}`}>{rotulos[p.status]}</span>
-            <span className="ajuda">{formatar(p.enviada_em)}</span>
-          </div>
-          <h2>{p.titulo}</h2>
-          <p className="ajuda">
-            {secretarias.find((s) => s.id === p.secretaria_id)?.nome} ·{" "}
-            {p.tipo === "evento"
-              ? `Evento em ${formatar(p.data_evento)}`
-              : "Informação / serviço"}
-          </p>
-          <p
-            className={
-              p.status === "enviada" && atrasada(p.fila_vence_em, hoje)
-                ? "prazo vencido"
-                : "prazo"
-            }
-          >
-            {prazo(p, hoje)}
-          </p>
-          <span className="abrir">Ver pauta e histórico →</span>
-        </Link>
-      ))}
+    <div className="lista-rolagem">
+      <table className="tabela-pautas">
+        <caption className="sr-only">
+          Pautas disponíveis para seu perfil
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Pauta / Secretaria</th>
+            <th scope="col">Situação</th>
+            <th scope="col">Prazo da Secom</th>
+            <th scope="col">Enviada em</th>
+            <th scope="col">
+              <span className="sr-only">Abrir pauta</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {pautas.map((p) => (
+            <tr key={p.id}>
+              <td className="celula-titulo">
+                <Link href={`/sistema/pautas/${p.id}`} className="pauta-titulo">
+                  {p.titulo}
+                </Link>
+                <span className="pauta-origem">
+                  {secretarias.find((s) => s.id === p.secretaria_id)?.nome}
+                  {p.tipo === "evento" && (
+                    <> · Evento em {formatar(p.data_evento)}</>
+                  )}
+                </span>
+              </td>
+              <td className="celula-status">
+                <span className={`status ${p.status}`}>
+                  <span aria-hidden="true" />
+                  {rotulos[p.status]}
+                </span>
+              </td>
+              <td className="celula-prazo">
+                <span
+                  className={
+                    p.status === "enviada" && atrasada(p.fila_vence_em, hoje)
+                      ? "prazo vencido"
+                      : "prazo"
+                  }
+                >
+                  {prazo(p, hoje)}
+                </span>
+              </td>
+              <td className="celula-data">
+                <time dateTime={p.enviada_em}>{formatar(p.enviada_em)}</time>
+              </td>
+              <td className="celula-abrir">
+                <Link
+                  className="abrir"
+                  href={`/sistema/pautas/${p.id}`}
+                  aria-label={`Ver pauta e histórico: ${p.titulo}`}
+                >
+                  <span>Ver pauta</span>
+                  <Icone nome="seta" />
+                </Link>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }

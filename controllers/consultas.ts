@@ -4,6 +4,11 @@ import { sessao } from "@/models/sessao";
 import { configurado } from "@/models/supabase";
 import { cadastros, detalhe, historicos, listar } from "@/models/pautas";
 import { z } from "zod";
+import {
+  lerFiltros,
+  pesquisarPautas,
+  type ParametrosPesquisa,
+} from "@/models/pesquisa";
 
 // Consultas dos Server Components também passam pelo Controller e pela sessão.
 export async function contexto() {
@@ -12,12 +17,19 @@ export async function contexto() {
   if (!ctx) redirect("/entrar");
   return ctx;
 }
-export async function consultarLista() {
+export async function consultarLista(parametros: ParametrosPesquisa = {}) {
   const { db, perfil } = await contexto();
+  const [autorizadas, cadastro] = await Promise.all([
+    listar(db),
+    cadastros(db, perfil.papel === "editor"),
+  ]);
+  const filtros = lerFiltros(parametros);
   return {
     perfil,
-    pautas: await listar(db),
-    ...(await cadastros(db, perfil.papel === "editor")),
+    pautas: pesquisarPautas(autorizadas, cadastro.secretarias, filtros),
+    total: autorizadas.length,
+    filtros,
+    ...cadastro,
   };
 }
 export async function consultarDetalhe(id: string) {

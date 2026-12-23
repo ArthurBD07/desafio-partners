@@ -5,12 +5,9 @@ test("página inicial e login sem simulação de acesso", async ({
   const erros: string[] = [];
   page.on("pageerror", (e) => erros.push(e.message));
   await page.goto("/");
+  await expect(page).toHaveURL(/\/entrar$/);
   await expect(
-    page.getByRole("heading", { name: "Central de pautas da Secom" }),
-  ).toBeVisible();
-  await page.getByRole("link", { name: "Acessar a central" }).click();
-  await expect(
-    page.getByRole("heading", { name: "Bem-vindo de volta" }),
+    page.getByRole("heading", { name: "Entrar na central" }),
   ).toBeVisible();
   await expect(page.getByText("Configuração necessária")).toBeVisible();
   await expect(
