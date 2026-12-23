@@ -8,7 +8,7 @@ Arthur solicitou melhoria significativa do frontend e pesquisa nas pautas.
 ### Alterado
 
 - Entrada direta no login, sem página intermediária ou as frases promocionais.
-- Identidade visual institucional em verde, marca tipográfica, navegação lateral
+- Identidade visual em azul/grafite, marca tipográfica, navegação lateral
   com indicação da página ativa no desktop e navegação adaptada ao celular.
 - Lista compacta no desktop e linhas reorganizadas no celular, com título,
   secretaria, situação, prazo e data. Formulários, detalhe, histórico e painel
@@ -19,6 +19,11 @@ Arthur solicitou melhoria significativa do frontend e pesquisa nas pautas.
   sessão/RLS e mantém a ordenação. Nenhuma alteração de SQL ou permissões.
 - Testes de busca, parâmetros inválidos, ordem, conjunto de entrada restrito,
   rótulos acessíveis, limpeza dos campos e estado sem resultado.
+
+- Refinamento solicitado após a prévia: referências Sign In e Dashboard with
+  Collapsible Sidebar do 21st.dev, formulário separado de painel ilustrado
+  autoral, navegação escura e perfis demo compactos. Sem código externo ou
+  dependências novas. No celular, o acesso tem prioridade sobre a ilustração.
 
 ### Verificações executadas no Cloud
 

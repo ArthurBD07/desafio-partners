@@ -394,8 +394,8 @@ e pesquisa nas pautas. Isso autoriza incluir a pesquisa que havia ficado fora
 do escopo inicial; os registros anteriores descrevem o planejamento daquela data.
 
 A entrada passa a abrir diretamente no login, sem uma página intermediária e sem
-as frases promocionais anteriores. A interface usa identidade institucional em
-verde, navegação lateral no desktop, navegação adaptada ao celular, listas
+as frases promocionais anteriores. A interface usa navegação lateral no desktop,
+navegação adaptada ao celular e listas
 compactas, formulários e histórico com a mesma hierarquia visual. A tabela de
 pautas reorganiza as linhas no celular sem cortar as informações essenciais.
 
@@ -409,3 +409,23 @@ A escala atual é de cerca de 60 pautas por mês. Filtrar o conjunto autorizado 
 memória é simples e evita duplicar a lógica de autorização. Com crescimento
 significativo, a busca deve ser paginada no banco, mantendo RLS e critérios
 equivalentes. Essa evolução não foi adicionada agora.
+
+
+### Refinamento com referências do 21st.dev
+
+Após a primeira prévia, Arthur pediu uma direção menos genérica usando sugestões
+do 21st.dev. Foram consultados os exemplos **Sign In**, de Moderato
+(`https://21st.dev/@jahed/components/sign-in`), e **Dashboard with Collapsible
+Sidebar**, de Sonu kumar (`https://21st.dev/@uniquesonu/components/dashboard-with-collapsible-sidebar`).
+O primeiro orientou a separação entre formulário e painel visual; o segundo,
+o contraste da navegação, indicação ativa e hierarquia do conteúdo operacional.
+São referências de composição: não foi copiado código nem instalada dependência
+desses exemplos. Não foi implementada retração da barra lateral.
+
+A entrada usa formulário à esquerda e ilustração vetorial autoral de uma cidade
+à direita, com a lagoa como identidade do projeto fictício. Os passos numerados,
+a tipografia serifada e os cartões repetidos de demonstração foram retirados.
+Os perfis demo continuam acionando a autenticação existente, em botões compactos.
+No celular, o painel ilustrativo é ocultado para priorizar o acesso. A paleta
+combina azul, grafite e um acento cítrico na navegação; estados e prazos continuam
+identificados por texto. A ilustração é conceitual, sem geografia ou dados reais.
